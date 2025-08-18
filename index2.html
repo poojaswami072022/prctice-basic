@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-learning Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Learnify - E-learning Platform</h1>
+  </header>
+
+  <main>
+    <section class="course-list">
+      <!-- Course cards -->
+      <div class="course-card" data-id="1">
+        <img src="https://miro.medium.com/max/1400/1*J0R7aWgIHs_wEim7o22nIg.png" alt="React for Beginners" />
+        <h3>React for Beginners</h3>
+        <p>Basics of React including components, hooks, and state.</p>
+        <button class="detail-btn">View Details</button>
+      </div>
+      <div class="course-card" data-id="2">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript Essentials" />
+        <h3>JavaScript Essentials</h3>
+        <p>Master JavaScript fundamentals with hands-on examples.</p>
+        <button class="detail-btn">View Details</button>
+      </div>
+      <div class="course-card" data-id="3">
+        <img src="https://cdn.iconscout.com/icon/free/png-256/html5-40-1175193.png" alt="HTML & CSS Fundamentals" />
+        <h3>HTML & CSS Fundamentals</h3>
+        <p>Learn to build beautiful websites with HTML and CSS.</p>
+        <button class="detail-btn">View Details</button>
+      </div>
+    </section>
+
+    <section class="course-detail hidden">
+      <!-- Course details will be shown here on button click -->
+      <button id="closeDetail">X Close</button>
+      <h2 id="detailTitle"></h2>
+      <img id="detailImage" src="" alt="" />
+      <p id="detailDescription"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Learnify. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

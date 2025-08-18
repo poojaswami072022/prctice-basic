@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnHub - E-learning Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">WorkanAI</div>
+      <ul class="nav-links">
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <button id="loginBtn" class="btn">Login</button>
+        <button id="registerBtn" class="btn btn-primary">Register</button>
+      </div>
+      <div class="hamburger" id="hamburger">&#9776;</div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav menu -->
+  <div class="mobile-menu hidden" id="mobileMenu">
+    <ul>
+      <li><a href="#courses" class="mobile-link">Courses</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><button id="mobileLoginBtn" class="btn mobile-btn">Login</button></li>
+      <li><button id="mobileRegisterBtn" class="btn btn-primary mobile-btn">Register</button></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <h1>Welcome to LearnHub</h1>
+      <p>Your gateway to mastering new skills online.</p>
+    </div>
+  </header>
+
+  <!-- Courses Section -->
+  <section id="courses" class="courses-section container">
+    <h2>Our Courses</h2>
+    <div class="courses-grid">
+      <!-- Course cards inserted by JS dynamically -->
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section container">
+    <h2>About LearnHub</h2>
+    <p>LearnHub is an innovative platform providing quality e-learning resources for everyone. Join and enhance your skills with our expertly curated courses designed for all levels.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 LearnHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" id="loginClose">&times;</span>
+      <h3>Login</h3>
+      <form id="loginForm">
+        <label for="loginEmail">Email:</label>
+        <input type="email" id="loginEmail" required />
+        <label for="loginPassword">Password:</label>
+        <input type="password" id="loginPassword" required minlength="6" />
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" id="registerClose">&times;</span>
+      <h3>Register</h3>
+      <form id="registerForm">
+        <label for="regName">Full Name:</label>
+        <input type="text" id="regName" required minlength="3" />
+        <label for="regEmail">Email:</label>
+        <input type="email" id="regEmail" required />
+        <label for="regPassword">Password:</label>
+        <input type="password" id="regPassword" required minlength="6" />
+        <label for="regConfirmPassword">Confirm Password:</label>
+        <input type="password" id="regConfirmPassword" required minlength="6" />
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
