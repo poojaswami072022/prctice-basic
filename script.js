@@ -1,159 +1,103 @@
-// Courses data
-const courses = [
-  {
-    id: 1,
-    title: "React for Beginners",
-    description:
-      "Learn the basics of React including components, hooks, and state management.",
-    image:
-      "https://miro.medium.com/max/1400/1*J0R7aWgIHs_wEim7o22nIg.png",
-  },
-  {
-    id: 2,
-    title: "JavaScript Essentials",
-    description:
-      "Master JavaScript fundamentals with practical examples and exercises.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png",
-  },
-  {
-    id: 3,
-    title: "HTML & CSS Fundamentals",
-    description:
-      "Learn to build beautiful websites with HTML and CSS by creating responsive layouts.",
-    image:
-      "https://cdn.iconscout.com/icon/free/png-256/html5-40-1175193.png",
-  },
-  {
-    id: 4,
-    title: "Node.js Introduction",
-    description:
-      "Get started with server-side development using Node.js and Express.",
-    image:
-      "https://nodejs.org/static/images/logo.svg",
-  },
-  {
-    id: 5,
-    title: "Python for Data Science",
-    description:
-      "Explore Python with libraries like pandas and numpy for data analysis.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg",
-  },
-];
+const { byId, qs, show, hide, toggleHidden, onClick, handleFormSubmit, valueOf } =
+  window.Utils;
+const { findCourse, renderCourses } = window.Courses;
 
-// DOM elements
-const coursesGrid = document.querySelector(".courses-grid");
-
-// Render courses in grid
-function renderCourses() {
-  coursesGrid.innerHTML = "";
-  courses.forEach((course) => {
-    const card = document.createElement("div");
-    card.classList.add("course-card");
-    card.innerHTML = `
-      <img src="${course.image}" alt="${course.title}" />
-      <h3>${course.title}</h3>
-      <p>${course.description}</p>
-    `;
-    coursesGrid.appendChild(card);
-  });
-}
-
-// Run on load
-renderCourses();
+// Courses grid (landing page) and course list with detail buttons (index2)
+renderCourses(qs(".courses-grid"));
+renderCourses(qs(".course-list"), { detailButton: true });
 
 // Navbar hamburger toggle
-const hamburger = document.getElementById("hamburger");
-const mobileMenu = document.getElementById("mobileMenu");
+const mobileMenu = byId("mobileMenu");
+onClick(byId("hamburger"), () => toggleHidden(mobileMenu));
 
-hamburger.addEventListener("click", () => {
-  mobileMenu.classList.toggle("hidden");
+// Auth modals
+const loginModal = byId("loginModal");
+const registerModal = byId("registerModal");
+
+onClick(byId("loginBtn"), () => show(loginModal));
+onClick(byId("registerBtn"), () => show(registerModal));
+onClick(byId("mobileLoginBtn"), () => {
+  hide(mobileMenu);
+  show(loginModal);
+});
+onClick(byId("mobileRegisterBtn"), () => {
+  hide(mobileMenu);
+  show(registerModal);
 });
 
-// Modal elements
-const loginBtn = document.getElementById("loginBtn");
-const registerBtn = document.getElementById("registerBtn");
-const loginModal = document.getElementById("loginModal");
-const registerModal = document.getElementById("registerModal");
-const loginClose = document.getElementById("loginClose");
-const registerClose = document.getElementById("registerClose");
-
-const mobileLoginBtn = document.getElementById("mobileLoginBtn");
-const mobileRegisterBtn = document.getElementById("mobileRegisterBtn");
-
-// Open modals
-loginBtn.addEventListener("click", () => openModal(loginModal));
-registerBtn.addEventListener("click", () => openModal(registerModal));
-mobileLoginBtn.addEventListener("click", () => {
-  mobileMenu.classList.add("hidden");
-  openModal(loginModal);
-});
-mobileRegisterBtn.addEventListener("click", () => {
-  mobileMenu.classList.add("hidden");
-  openModal(registerModal);
-});
-
-// Close modals
-loginClose.addEventListener("click", () => closeModal(loginModal));
-registerClose.addEventListener("click", () => closeModal(registerModal));
+onClick(byId("loginClose"), () => hide(loginModal));
+onClick(byId("registerClose"), () => hide(registerModal));
 
 // Close modals on outside click
 window.addEventListener("click", (e) => {
-  if (e.target === loginModal) closeModal(loginModal);
-  if (e.target === registerModal) closeModal(registerModal);
+  [loginModal, registerModal].forEach((modal) => {
+    if (modal && e.target === modal) hide(modal);
+  });
 });
 
-function openModal(modal) {
-  modal.classList.remove("hidden");
+handleFormSubmit(byId("loginForm"), {
+  validate: () => {
+    const email = valueOf("loginEmail");
+    const password = valueOf("loginPassword", { trim: false });
+    return [
+      {
+        valid: Boolean(email) && password.length >= 6,
+        message: "Please enter a valid email and password (6+ characters).",
+      },
+    ];
+  },
+  onSuccess: () => {
+    alert(`Logged in as ${valueOf("loginEmail")}`);
+    hide(loginModal);
+  },
+});
+
+handleFormSubmit(byId("registerForm"), {
+  validate: () => {
+    const name = valueOf("regName");
+    const email = valueOf("regEmail");
+    const password = valueOf("regPassword", { trim: false });
+    const confirmPassword = valueOf("regConfirmPassword", { trim: false });
+    return [
+      {
+        valid: Boolean(name) && name.length >= 3,
+        message: "Name must be at least 3 characters long.",
+      },
+      { valid: Boolean(email), message: "Please enter a valid email." },
+      {
+        valid: password.length >= 6,
+        message: "Password must be at least 6 characters.",
+      },
+      {
+        valid: password === confirmPassword,
+        message: "Passwords do not match.",
+      },
+    ];
+  },
+  onSuccess: () => {
+    alert(`Registration successful! Welcome, ${valueOf("regName")}`);
+    hide(registerModal);
+  },
+});
+
+// Course detail panel (index2)
+const detailPanel = qs(".course-detail");
+if (detailPanel) {
+  const detailTitle = byId("detailTitle");
+  const detailImage = byId("detailImage");
+  const detailDescription = byId("detailDescription");
+
+  onClick(qs(".course-list"), (e) => {
+    const button = e.target.closest(".detail-btn");
+    if (!button) return;
+    const course = findCourse(button.closest(".course-card").dataset.id);
+    if (!course) return;
+    detailTitle.textContent = course.title;
+    detailImage.src = course.image;
+    detailImage.alt = course.title;
+    detailDescription.textContent = course.description;
+    show(detailPanel);
+  });
+
+  onClick(byId("closeDetail"), () => hide(detailPanel));
 }
-
-function closeModal(modal) {
-  modal.classList.add("hidden");
-}
-
-// Handle Login form submit
-document.getElementById("loginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  // Simple validation
-  if(email && password.length >= 6) {
-    alert(`Logged in as ${email}`);
-    e.target.reset();
-    closeModal(loginModal);
-  } else {
-    alert("Please enter a valid email and password (6+ characters).");
-  }
-});
-
-// Handle Register form submit
-document.getElementById("registerForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const confirmPassword = document.getElementById("regConfirmPassword").value;
-
-  if (!name || name.length < 3) {
-    alert("Name must be at least 3 characters long.");
-    return;
-  }
-  if (!email) {
-    alert("Please enter a valid email.");
-    return;
-  }
-  if (password.length < 6) {
-    alert("Password must be at least 6 characters.");
-    return;
-  }
-  if (password !== confirmPassword) {
-    alert("Passwords do not match.");
-    return;
-  }
-
-  alert(`Registration successful! Welcome, ${name}`);
-  e.target.reset();
-  closeModal(registerModal);
-});
